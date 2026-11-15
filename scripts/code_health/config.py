@@ -29,13 +29,16 @@ TARGETS = {
 }
 
 METRIC_FIX = {
-    "CC": "split it: extract phases into a topical sibling (`<stem>_<topic>.py`), or replace a"
-    " branch ladder with a dict/table -> handler",
-    "FUNC_LINES": "extract phases into named helpers or a topical sibling module",
+    "CC": "extract phases into named helpers, or replace a branch ladder with a dict/table ->"
+    " handler",
+    "FUNC_LINES": "extract phases into named helpers",
     "NESTING": "return early, or extract the inner block into a helper",
-    "FILE_LINES": "offset the growth in the same PR: move an existing function or class into a"
-    " topical sibling `<stem>_<topic>.py` (moved code keeps its cap; see root AGENTS.md), or put"
-    " new tests in a new `test_<stem>_<topic>.py`; new behaviour never goes into a facade",
+    "FILE_LINES": "offset the growth in the same PR by moving code out first, in its own commit"
+    " (moved code keeps its cap). A module this size becomes a package: `<stem>.py` turns into"
+    " `<stem>/__init__.py`, which re-exports what other packages import, and each topic moves to"
+    " `<stem>/<topic>.py`. Topic modules import what they need at module level and never from the"
+    " package itself (`from <stem> import ...`); a name two topics share moves down into a module"
+    " both import. New tests go in a new `test_<stem>_<topic>.py`",
     "MEASURE": "the file must parse and measure (a file that cannot be measured cannot be"
     " judged); fix the syntax, or report the measurer bug",
 }

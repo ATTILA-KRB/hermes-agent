@@ -95,16 +95,17 @@ all profile-aware via `get_hermes_home()`.
 
 Every former god file is a **facade** (public entry points + the names other packages import) plus
 **siblings** `<stem>_<topic>.py`, each owning one topic (the tree above, `gateway/run.py`,
-`tools/mcp_tool.py`, `hermes_cli/kanban.py`, `hermes_cli/web_server.py`).
+`tools/mcp_tool.py`, `hermes_cli/kanban.py`, `hermes_cli/web_server.py`). A new split makes a
+package folder instead: `<stem>/__init__.py` re-exports, each topic is `<stem>/<topic>.py`, and
+topic modules import one another at module level, never from the package itself.
 
 - **Find code by topic:** `grep -rn "def name" <dir>/<stem>_*.py`, not by reading the facade.
-- **Siblings late-import the facade** inside functions; never a module-level cycle.
-- **Patch where production reads:** a sibling doing `from <facade> import name` inside the function
-  makes the facade the seam; a patch on the defining module passes silently.
+- **Patch where production reads:** patch the name in the module whose code looks it up; a patch
+  on another binding of the same object passes silently.
 - **Size and complexity are ratcheted per unit:** new functions CC ≤ 20, ≤ 300 lines, nesting ≤ 6;
-  files ≤ 2,000 lines; units already over may only go down (move a function into a sibling to
-  offset growth, or put new tests in a new test file). Behaviour goes in a sibling, never a facade;
-  name ladders become a dict → handler.
+  files ≤ 2,000 lines; units already over may only go down (move code out to offset growth, or put
+  new tests in a new test file). Behaviour never goes in a facade or an `__init__.py`; name ladders
+  become a dict → handler.
 - **No re-export shims for internal moves;** internal paths are not API. Moving a symbol means
   fixing its docs in the same PR (grep `website/docs`, `skills/`, every `AGENTS.md`).
 
